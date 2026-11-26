@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+	id="REST_BTA" version="4.0">
+	<display-name>REST_BTA</display-name>
+
+	
+	<!-- CONFIGURACION DE SEGURIDAD BASA EN REALM DE WILDFLY -->
+	 <context-param>
+		<param-name>resteasy.role.based.security</param-name>
+		<param-value>true</param-value>
+    </context-param>
+
+<!-- CONFIGURACION PARA PROTEGER UN PATRON URL EN BASE A UN ROL -->
+   <security-constraint>
+		<web-resource-collection>
+		    <web-resource-name>REST</web-resource-name>
+		    <url-pattern>/*</url-pattern>
+		    <http-method-omission>OPTIONS</http-method-omission>
+		</web-resource-collection>
+		  <auth-constraint>
+		    <role-name>IAM/BT_LANZADOR</role-name>
+		</auth-constraint> 
+   </security-constraint>   
+   <security-role id="SecurityRole_1">
+         <description>IAM/BT_LANZADOR</description>
+         <role-name>IAM/BT_LANZADOR</role-name>
+    </security-role>
+    
+     <login-config>
+		<auth-method>BEARER_TOKEN</auth-method>
+		<realm-name>jwt-realm</realm-name>
+	</login-config> 
+</web-app>

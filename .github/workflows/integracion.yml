@@ -1,0 +1,29 @@
+name: Pipeline de Integración
+
+on:
+  push:
+    branches:
+      - develop
+      - 'release/**'
+      - 'hotfix/**'
+    paths:
+      - 'construccion/back/**'
+      - 'construccion/front/**'
+      - 'construccion/libs/libback/**'
+      - 'construccion/libs/libfront/**'
+      - 'construccion/apis/**'
+      - '.github/CMDB.yaml'
+      - '.github/order.json'
+
+jobs:
+  integracion:
+    permissions:
+      contents: write
+      packages: write
+      security-events: write
+      id-token: write
+    uses: IAM/GCICD/.github/workflows/integracion.yml@main
+    with:
+      branch_name: ${{ github.ref_name }}
+      cluster: ${{ vars.ARGOCD_CLUSTER }}
+    secrets: inherit

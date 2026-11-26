@@ -1,0 +1,11 @@
+<jboss-deployment-structure>
+	<deployment>
+		<dependencies>
+			${local.config.module}
+			<module name="org.apache.httpcomponents.core"/>
+		</dependencies>
+		<exclusions>
+			<module name="org.apache.logging.log4j.api" />
+		</exclusions>
+	</deployment>
+</jboss-deployment-structure>

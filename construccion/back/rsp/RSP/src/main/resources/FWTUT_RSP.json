@@ -1,0 +1,48 @@
+{
+    "application": "FWTUT_RSP.war",
+	"recursos": "FWTUT_RSP_recursos.zip",
+	"extension": ["microprofile.metrics-smallrye","microprofile.fault-tolerance-smallrye"],
+	"propiedades": {"jboss.as.reactive.messaging.experimental": "true"},
+	"rURL": [
+        {
+            "jndiCC": "java:global/url/sc_WSO2",
+            "idCC": "url/sc_WSO2"
+        },
+		{
+            "jndiCC": "java:global/url/SC_CAS_MADRID_ES",
+            "idCC": "url/SC_CAS_MADRID_ES"
+        },
+		{
+            "jndiCC": "java:global/url/ccFWTUT_RSA_ALW",
+            "idCC": "url/ccFWTUT_RSA_ALW"
+        }
+  ],
+	"rDataSource": [
+		{
+			"jndiDS": "java:global/jdbc/FWTUT_LBCORE/fwtut",
+			"id": "fwtut_POSTGRESQL_14.5"
+		}
+	],
+	"kafka": {
+		"clusterName": "PLKAF_CLKAF01",
+		"topics":
+		[
+			{
+				"nombre": "fwtut-rso-saludos",
+				"productor": false,
+				"canal": "saludos"
+			},
+			{
+				"nombre": "fwtut-rso-saludas",
+				"productor": false,
+				"canal": "saludas",
+				"dead-letter": "fwtut-rsp-saludas-dlt"
+			},
+			{
+				"nombre": "fwtut-rsp-saludas-dlt",
+				"canal": "saludax",
+				"productor": false
+			}
+		]
+	}
+} 

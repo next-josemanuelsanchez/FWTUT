@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>es.iam.fwtut.lbcore</groupId>
+		<artifactId>FWTUT_LBCORE</artifactId>
+		<version>2.1.1</version>
+	</parent>
+	<artifactId>LIB_FWTUT_LBCORE</artifactId>
+	<name>LIB_FWTUT_LBCORE</name>
+	<description>LIB_FWTUT_LBCORE</description>
+	<dependencies>	
+		<dependency>
+			<groupId>javax</groupId>
+			<artifactId>javaee-api</artifactId>
+			<version>${javaee-api.version}</version>
+			<scope>provided</scope>
+		</dependency>
+       <dependency>
+            <groupId>org.reactivestreams</groupId>
+            <artifactId>reactive-streams</artifactId>
+            <version>1.0.3</version>
+            <scope>provided</scope>
+        </dependency>
+	</dependencies>
+</project>

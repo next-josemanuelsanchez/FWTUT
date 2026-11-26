@@ -1,0 +1,88 @@
+commons-chart:
+  hpa:
+    enabled: false
+    maxReplicas: 4
+    minReplicas: 2
+    cpu:
+      type: utilization
+      enabled: true
+      utilization: 100 # percentage over cpu request
+    memory:
+      type: utilization
+      enabled: false
+      utilization: 200
+    behavior:
+      scaleDown:
+        pods: 1
+        periodSeconds: 60
+        stabilizationWindowSeconds: 30
+      scaleUp:
+        pods: 1
+        periodSeconds: 60
+        stabilizationWindowSeconds: 0
+  global:
+    name: fwtut-wbc
+    version: v02.01.0008
+  deployment:
+    template:
+      annotations:
+        # dynakube.dynatrace.com/injected: 'true'
+        oneagent.dynatrace.com/inject: "true"
+    size:
+      cpu: S
+      memory: M
+    replicas: 0
+    livenessProbe:
+      enabled: false
+    readinessProbe:
+      enabled: false
+    startupProbe:
+      enabled: false
+    image:
+      repository: registry.madrid.es/desarrollo/fwtut/wbc/fwtut-wbc
+      tag: v02.01.0008
+    env_vars:
+      # - name: JAVA_OPTS
+      #   value: -Dspring.config.additional-location=file:///config/application-development.yaml
+      # - name: ENV_VAR_1
+      #   value: /certificates.jks
+      # - name: ENV_VAR_2
+      #   valueFrom:
+      #     secretKeyRef:
+      #       name: secretvar2
+      #       key: password
+      - name: TZ
+        value: "Europe/Madrid"    
+  # vs:
+  #   operationPaths:
+  #     - /sistema-subsistema-1.1/*
+  secrets:
+    enabled: true
+    secrets:
+      - name: standalone
+        create: false
+        mountPath: /opt/jboss/wildfly/standalone/configuration/standalone-full.xml
+        subPath: standalone-full.xml
+      - name: postgresql-driver
+        create: false
+        mountPath: /opt/jboss/wildfly/standalone/deployments/postgresql_java_11.jar
+        subPath: postgresql_java_11.jar
+  services:
+    enabled: true
+    services: 
+    - name: # Si no se especifica coge por defecto el .Release.Name
+      ports:
+        - name: http
+          port: 8080
+          targetPort: 8080
+          protocol: TCP
+        # - name: jolokia
+        #   port: 8081
+        #   targetPort: 8081
+        #   protocol: TCP
+      type: ClusterIP
+      route: 
+        enabled: false         
+  configmaps:
+    enabled: false
+            

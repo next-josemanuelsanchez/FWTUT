@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<job id="job2" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/jobXML_1_0.xsd" version="1.0">
+    <step id="myStep" >
+        <listeners>
+            <listener ref="skipReadListenerExample"/>
+            <listener ref="skipProcessorListenerExample"/>
+            <listener ref="skipWriteListenerExample"/>
+            <listener ref="retryReadListenerExample"/>
+            <listener ref="retryProcessorListenerExample"/>
+            <listener ref="retryWriteListenerExample"/>
+        </listeners>
+        
+        <chunk checkpoint-policy="item" item-count="3" skip-limit="10" retry-limit="5">
+            <reader ref="itemReaderFileExample"/>
+            <processor ref="itemProcessorExample"/>
+            <writer ref="itemWriterExample"/>
+           <skippable-exception-classes>
+                <include class="java.lang.UnsupportedOperationException"/>
+            </skippable-exception-classes>
+            <retryable-exception-classes>
+                <include class="java.lang.IllegalArgumentException"/>
+            </retryable-exception-classes> 
+        </chunk>
+    </step>
+</job>
+

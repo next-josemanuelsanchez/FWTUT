@@ -1,0 +1,10 @@
+<ng-container *ngIf="loggedIn">
+  <div id="iam-wrapper-layout">
+    <es-iam-layout-header-perfil
+      [viewTitleText]="'Aplicación de pruebas, identificación con Cl@ve'"
+      (onLogout)="onLogout($event)"
+    ></es-iam-layout-header-perfil>
+    <router-outlet></router-outlet>
+    <es-iam-footer></es-iam-footer>
+  </div>
+</ng-container>

@@ -1,0 +1,73 @@
+name: Pipeline de Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      tecnologia:
+        description: Tecnología del artefacto
+        type: choice
+        options: [java, node, flutter]
+        required: true
+      entorno:
+        description: Entorno de destino
+        type: choice
+        options: [dev, pre, pro]
+        required: true
+      version:
+        description: Versión/tag del artefacto publicado
+        type: string
+        required: true
+      nombre_proyecto:
+        description: Nombre del proyecto o imagen
+        type: string
+        required: true
+      cluster:
+        description: Cluster de ArgoCD (solo Java y Node)
+        type: string
+        required: false
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar parámetros
+        shell: bash
+        env:
+          TECNOLOGIA: ${{ inputs.tecnologia }}
+          ENTORNO: ${{ inputs.entorno }}
+          CLUSTER: ${{ inputs.cluster || vars.ARGOCD_CLUSTER }}
+        run: |
+          if [[ "$TECNOLOGIA" != "flutter" && -z "$CLUSTER" ]]; then
+            echo "::error::Es necesario indicar el cluster para Java o Node"
+            exit 1
+          fi
+          if [[ "$TECNOLOGIA" == "flutter" && "$ENTORNO" == "dev" ]]; then
+            echo "::error::Flutter solo admite los entornos pre y pro"
+            exit 1
+          fi
+
+  deploy:
+    needs: validar
+    if: inputs.tecnologia == 'java' || inputs.tecnologia == 'node'
+    permissions:
+      contents: write
+    uses: IAM/GCICD/.github/workflows/cd.yml@main
+    with:
+      tecnologia: ${{ inputs.tecnologia }}
+      entorno: ${{ inputs.entorno }}
+      version: ${{ inputs.version }}
+      nombre_proyecto: ${{ inputs.nombre_proyecto }}
+      cluster: ${{ inputs.cluster || vars.ARGOCD_CLUSTER }}
+    secrets: inherit
+
+  deploy_flutter:
+    needs: validar
+    if: inputs.tecnologia == 'flutter'
+    permissions:
+      contents: read
+    uses: IAM/GCICD/.github/workflows/cd-flutter.yml@main
+    with:
+      entorno: ${{ inputs.entorno }}
+      version: ${{ inputs.version }}
+      nombre_proyecto: ${{ inputs.nombre_proyecto }}
+    secrets: inherit

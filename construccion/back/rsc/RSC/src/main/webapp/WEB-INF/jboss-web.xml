@@ -1,0 +1,5 @@
+<jboss-web>
+    <context-root>FWTUT_RSC</context-root>
+    <security-domain>jwt-domain</security-domain>
+    <!--<security-domain>servcert-domain</security-domain>-->
+</jboss-web>

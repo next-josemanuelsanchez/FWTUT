@@ -1,0 +1,12 @@
+<jboss-deployment-structure>
+	<deployment>
+		<dependencies>
+			<!--${local.config.module}-->
+			<module name="com.iam.config.fwtut_rsp" />
+		</dependencies>
+		<exclusions>
+			<module name="org.apache.logging.log4j.api" />
+			<module name="io.smallrye.graphql.client.vertx" />
+		</exclusions>
+	</deployment>
+</jboss-deployment-structure>

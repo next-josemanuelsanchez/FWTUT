@@ -1,0 +1,47 @@
+{
+
+	"application": "FWTUT_RSA.war",
+	"recursos": "FWTUT_RSA_recursos.zip",
+	"rURL": [
+
+		{
+			"jndiCC":"java:global/url/ccFWTUT_RSA_ALW",
+			"idCC": "url/ccFWTUT_RSA_ALW"
+		},
+		{
+			"jndiCC":"java:global/url/sc_WSO2",
+			"idCC": "url/sc_WSO2"
+		},
+		{
+			"jndiCC":"java:global/url/SC_CAS_MADRID_ES",
+			"idCC": "url/SC_CAS_MADRID_ES"
+		},
+		{
+			"jndiCC": "java:global/url/SC_WS_PADRON_MADRID_ES",
+			"tipo": "componente",
+			"idCC": "url/SC_WS_PADRON_MADRID_ES"
+		},
+		{
+			"jndiCC": "java:global/url/ccESINF_RSESCUELAS_ALW",
+			"tipo": "componente",
+			"idCC": "url/ccESINF_RSESCUELAS_ALW"
+		}
+		
+	],
+	"rDataSource": [
+		{
+			"jndiDS": "java:global/jdbc/CACIU_ORACLE_19",
+			"dataBase": "CACIU",
+			"user": "CACIU_APP"
+		},
+		{
+			"jndiDS": "java:global/jdbc/SFPOB_ORACLE_19",
+			"dataBase": "SFPOB",
+			"user": "SFPOB_APP"
+		},
+		{
+			"jndiDS": "java:global/jdbc/FWTUT_LBCORE/fwtut",
+			"id": "fwtut_POSTGRESQL_14.5"
+		}
+	]
+} 

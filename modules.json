@@ -1,0 +1,88 @@
+{
+  "modules": {
+    "construccion/back/wbc": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "back",
+      "coverage_threshold": 80,
+      "description": "Módulo backend WBC (Web Cliente)"
+    },
+    "construccion/back/wbo": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "back",
+      "coverage_threshold": 80,
+      "description": "Módulo backend WBO (Web Oficina)"
+    },
+    "construccion/back/rsa": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "back",
+      "coverage_threshold": 80,
+      "description": "Servicio REST RSA"
+    },
+    "construccion/back/rsc": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "back",
+      "coverage_threshold": 80,
+      "description": "Servicio REST RSC"
+    },
+    "construccion/back/rso": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "back",
+      "coverage_threshold": 80,
+      "description": "Servicio REST RSO"
+    },
+    "construccion/back/rsp": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "back",
+      "coverage_threshold": 80,
+      "description": "Servicio REST RSP"
+    },
+    "construccion/front/ftc": {
+      "tech_stack": "angular",
+      "tech_version": "18",
+      "module_type": "front",
+      "coverage_threshold": 70,
+      "description": "Aplicación frontend FTC"
+    },
+    "construccion/front/fto": {
+      "tech_stack": "angular",
+      "tech_version": "18",
+      "module_type": "front",
+      "coverage_threshold": 70,
+      "description": "Aplicación frontend FTO"
+    },
+    "construccion/front/ftp": {
+      "tech_stack": "angular",
+      "tech_version": "18",
+      "module_type": "front",
+      "coverage_threshold": 70,
+      "description": "Aplicación frontend FTP"
+    },
+    "construccion/libs/libback/lbcore": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "libback",
+      "coverage_threshold": 80,
+      "description": "Librería compartida LBCORE"
+    },
+    "construccion/libs/libback/lbintegracion": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "libback",
+      "coverage_threshold": 80,
+      "description": "Librería compartida LBINTEGRACION"
+    },
+    "construccion/batch/bta": {
+      "tech_stack": "java",
+      "tech_version": "11",
+      "module_type": "batch",
+      "coverage_threshold": 80,
+      "description": "Proceso Batch BTA"
+    }
+  }
+}

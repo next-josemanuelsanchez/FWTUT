@@ -1,0 +1,16 @@
+{
+
+	"application": "FWTUT_WBO.war",
+	"recursos": "FWTUT_WBO_recursos.zip",
+	"rURL": [
+		{
+			"jndiCC":"java:global/url/sc_WSO2",
+			"idCC": "url/sc_WSO2"
+		},
+		{
+			"jndiCC":"java:global/url/SC_CAS_MADRID_ES",
+			"idCC": "url/SC_CAS_MADRID_ES"
+		}
+	]
+
+} 

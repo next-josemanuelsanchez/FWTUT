@@ -1,0 +1,32 @@
+<router-outlet>
+    <!-- 
+        =================================================
+        = SPINNER MENCIONADO EN EL INTERCEPTOR DE CARGA =
+        =================================================
+
+        Para que este spinner pueda funcionar en conjunto
+        con el interceptor debemos habitar dos principales
+        configuraciones:
+
+        1 - [isSpinnerWithServiceConfiguration]: configuración
+        importante para que el spinner pueda funcionar con el
+        interceptor, ya que esto habilita la gestión por servicio
+        del mismo componente spinner.
+
+        2 - [isSpinnerWithBackdrop]: esto nos generara un
+        spinner en el centro de la pantalla con un backdrop
+        para representar la carga entera de la página o en
+        el caso del interceptor cualquier llamada que se 
+        ejecute llamara a este.
+
+        Del resto el spinner se puede configurar con sus
+        distintos atributos, tanto para cambiar de tamaño o de
+        color.
+        
+        Info. sprinner: https://servaytodes.madrid.es:8443/FWIAM_FTSTORYBOOK/?path=/story/ui-componentes-spinner-docs-primary-large--page
+    -->
+    <es-iam-spinner 
+        [isSpinnerWithBackdrop]="true" 
+        [isSpinnerWithServiceConfiguration]="true"
+    ></es-iam-spinner>
+</router-outlet>

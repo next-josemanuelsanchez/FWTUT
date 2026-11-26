@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+	id="RSP" version="4.0">
+	<display-name>RSP</display-name>
+	
+	<!-- RECURSO JNDI PARA LA CONEXION A LA BBDD Consulta https://iam.madrid.es/confluence/display/NGUIAD/Uso+de+recursos+JNDI para configuralo correctamente
+	<resource-ref>
+		<res-ref-name>jdbc/RSP/fwtut</res-ref-name>
+		<res-type>javax.sql.DataSource</res-type>
+		<res-auth>Container</res-auth>
+		<res-sharing-scope>Shareable</res-sharing-scope>
+		<lookup-name>java:global/jdbc/RSP/fwtut</lookup-name>
+	</resource-ref> -->
+	<!-- AÑADE ESTO AL FICHERO DE DESPLIEGUE PARA CONFIGURAR LA BBDD
+	"rDataSource": [
+		{
+			"jndiDS": "java:global/jdbc/RSP/fwtut",
+			"id": "${id_bbdd}"
+		}
+	]
+	 -->
+	
+</web-app>

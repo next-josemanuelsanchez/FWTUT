@@ -1,0 +1,38 @@
+# Registra aquí cada módulo construible bajo construccion/back, construccion/front,
+# construccion/libs/libback o construccion/libs/libfront.
+# GCICD admite tech: java, node o flutter.
+
+modules:
+  - construccion/back/wbc:
+      tech: java
+      version: '11'
+  - construccion/back/wbo:
+      tech: java
+      version: '11'
+  - construccion/back/rsa:
+      tech: java
+      version: '11'
+  - construccion/back/rsc:
+      tech: java
+      version: '11'
+  - construccion/back/rso:
+      tech: java
+      version: '11'
+  - construccion/back/rsp:
+      tech: java
+      version: '11'
+  - construccion/front/ftc:
+      tech: node
+      version: '18'
+  - construccion/front/fto:
+      tech: node
+      version: '18'
+  - construccion/front/ftp:
+      tech: node
+      version: '18'
+  - construccion/libs/libback/lbcore:
+      tech: java
+      version: '11'
+  - construccion/libs/libback/lbintegracion:
+      tech: java
+      version: '11'

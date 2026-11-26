@@ -1,0 +1,12 @@
+<div class="iam-modal-header">
+  <h2>Error</h2>
+  <button type="button" (click)="onClose()" style="color: rgb(0 61 246)" [innerHTML]="icon"></button>
+</div>
+<div class="iam-modal-body">
+  <p>{{ config.data.message }}</p>
+</div>
+<div class="iam-modal-footer">
+  <button type="button" (click)="onClose()" class="btn-secondary btn-medium">Cerrar</button>
+
+  <button type="button" (click)="onSuccess()" class="btn-primary btn-medium">Aceptar</button>
+</div>

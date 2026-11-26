@@ -1,0 +1,25 @@
+{
+  "application": "FWTUT_RSC.war",
+  "recursos": "FWTUT_RSC_recursos.zip",
+  "seguridad_API": true,
+  "rURL": [
+        {
+            "jndiCC": "java:global/url/sc_WSO2",
+            "idCC": "url/sc_WSO2"
+        },
+		{
+            "jndiCC": "java:global/url/SC_CAS_MADRID_ES",
+            "idCC": "url/SC_CAS_MADRID_ES"
+        },
+		{
+            "jndiCC": "java:global/url/ccFWTUT_RSA_ALW",
+            "idCC": "url/ccFWTUT_RSA_ALW"
+        }
+  ],
+  "rDataSource": [
+    {
+      "jndiDS": "java:global/jdbc/FWTUT_LBCORE/fwtut",
+      "id": "fwtut_POSTGRESQL_14.9"
+    }
+  ]
+}

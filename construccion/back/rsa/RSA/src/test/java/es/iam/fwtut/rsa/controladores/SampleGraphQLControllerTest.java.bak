@@ -1,0 +1,75 @@
+package es.iam.fwtut.rsa.controladores;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+
+import org.junit.Test;
+import org.junit.BeforeClass;
+import org.junit.runner.RunWith;
+import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+
+import es.iam.fwiam.lbintegracion.excepciones.FwiamException;
+import es.iam.fwtut.lbcore.dto.Clase;
+import es.iam.fwtut.lbcore.neg.Servicio;
+import es.iam.fwtut.lbintegracion.dominio.CrearSaludoDTO;
+import es.iam.fwtut.lbintegracion.dominio.ServicioDTO;
+
+import java.util.List;
+import java.util.ArrayList;
+
+@RunWith(MockitoJUnitRunner.class)
+public class SampleGraphQLControllerTest {
+	
+	private static List<Clase> saludos=null;
+
+	@InjectMocks
+    SampleGraphQLController controler;
+
+	@Mock
+	private Servicio servicio;
+    
+    @Test
+	public void getSaludosTest() throws FwiamException {
+    	Mockito.when(servicio.saludos()).thenReturn(saludos);
+    	List<ServicioDTO> saludos=controler.obtenerTodosLosSaludos();
+		assertNotNull(saludos);
+		assertEquals(1,saludos.size());
+		assertEquals("saludo",saludos.get(0).getSaludo());
+	}
+
+	@Test
+	public void createSaludosTest() throws FwiamException {
+		CrearSaludoDTO serv = new CrearSaludoDTO();
+		serv.setAnyoSaludo(2007);
+		serv.setDiaSaludo(1);
+		serv.setMesSaludo(1);
+		serv.setSaludoSaludo("saludo");
+		assertNotNull(controler.crearSaludo(serv));
+	}
+
+	@Test
+	public void getSaludoTest() throws FwiamException {
+		Mockito.when(servicio.obtener(2)).thenReturn(saludos.get(0));
+		ServicioDTO dto=controler.obtenerSaludo(2);
+		assertEquals("saludo",dto.getSaludo());
+	}
+	
+	@BeforeClass
+	public static void initialize() {
+		saludos=new ArrayList<>();
+		Clase clase=new Clase();
+		clase.setId(2L);
+		ZonedDateTime fecha=ZonedDateTime.of(2023,10,30,0,0,0,0,ZoneId.systemDefault());
+		clase.setFecha(fecha);
+		clase.setSaludo("saludo");
+		clase.setUuidAleatorio("aleatorio");
+		saludos.add(clase);
+	}
+}
+

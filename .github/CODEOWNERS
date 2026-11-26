@@ -1,0 +1,16 @@
+# CODEOWNERS
+# --------------------------------------------------------------------------
+# Los propietarios definidos aquí son requeridos como revisores automáticos
+# en cualquier Pull Request que modifique los paths indicados.
+#
+# Documentación: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Formato: <path>  <owner> [<owner2> ...]
+# --------------------------------------------------------------------------
+
+# Toda la carpeta .github (workflows, CODEOWNERS, etc.)
+# Solo el equipo devops puede aprobar cambios.
+/.github/   @IAM/GH_DevOps_Team
+
+# El contenido de la carpeta puede ser solo modificado por el equipo de arquitectura
+/infraestructura/ @IAM/GH_Arquitectura_Team

@@ -1,0 +1,22 @@
+name: Pipeline de APIs
+
+on:
+  push:
+    branches:
+      - develop
+      - 'release/**'
+      - 'hotfix/**'
+      - main
+    paths:
+      - 'construccion/apis/**'
+
+jobs:
+  api:
+    permissions:
+      contents: read
+      id-token: write
+    uses: IAM/GCICD/.github/workflows/api.yaml@main
+    with:
+      branch_name: ${{ github.ref_name }}
+      environment: ${{ github.ref_name == 'develop' && 'Desarrollo' || startsWith(github.ref_name, 'release/') && 'Preproduccion' || 'Produccion' }}
+    secrets: inherit

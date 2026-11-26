@@ -1,0 +1,28 @@
+F
+<div style="padding: 15px;margin-left: 100px;margin-right: 100px;">
+    <es-iam-summary-card [header]="'Detalles del Saludo'">
+        <ng-template esIamSummaryCardContent>
+            <div style="display: flex; gap: .5rem">
+                <div style="padding: 0.7rem;" class="box">
+                    <h4><strong>Año</strong></h4>
+                    <span>{{detalle.anyo}}</span>
+                </div>
+                <div style="padding: 0.7rem;" class="box">
+                    <h4><strong>Mes</strong></h4>
+                    <span>{{detalle.mes}}</span>
+                </div>
+                <div style="padding: 0.7rem;" class="box">
+                    <h4><strong>Día</strong></h4>
+                    <span>{{detalle.dia}}</span>
+                </div>
+                <div style="padding: 0.7rem;" class="box">
+                    <h4><strong>Saludo</strong></h4>
+                    <span>{{detalle.saludo}}</span>
+                </div>
+            </div>
+        </ng-template>
+    </es-iam-summary-card>
+</div>
+<div class="button_style">
+    <es-iam-button [id]="id" [text]="text" [color]="color" [size]="size" [selected]="selected" (onClick)="handleButtonClick($event)"></es-iam-button>
+</div>

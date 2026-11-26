@@ -1,0 +1,1 @@
+{"type":"record","name":"Saludo","namespace":"es.iam.fwtut.lbcore.dto","fields":[{"name":"anyo","type":"string"},{"name":"dia","type":"string"},{"name":"mes","type":"string"},{"name":"saludo","type":"string"}]}

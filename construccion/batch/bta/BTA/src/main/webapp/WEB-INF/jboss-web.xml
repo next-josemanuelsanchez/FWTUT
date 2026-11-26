@@ -1,0 +1,4 @@
+<jboss-web>
+    <context-root>FWTUT_BTA</context-root>
+    <security-domain>jwt-domain</security-domain>
+</jboss-web>

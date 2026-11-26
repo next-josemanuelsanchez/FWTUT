@@ -1,0 +1,4 @@
+<jboss-web>
+    <context-root>FWTUT_RSO</context-root>
+    <security-domain>jwt-domain</security-domain>
+</jboss-web>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+	id="RSA" version="4.0">
+	<display-name>RSA</display-name>
+	
+	<resource-ref>
+		<res-ref-name>url/sc_WSO2</res-ref-name>
+		<res-type>java.net.URL</res-type>
+		<res-auth>Container</res-auth>
+		<res-sharing-scope>Shareable</res-sharing-scope>
+		<lookup-name>java:global/url/sc_WSO2</lookup-name>
+	</resource-ref>
+	
+	<resource-ref>
+	  <res-ref-name>jdbc/CACIU_ORACLE_19</res-ref-name>
+	  <res-type>javax.sql.DataSource</res-type>
+	  <res-auth>Container</res-auth>
+	  <res-sharing-scope>Shareable</res-sharing-scope>
+	  <lookup-name>java:global/jdbc/CACIU_ORACLE_19</lookup-name>
+	</resource-ref>
+	
+	<resource-ref>
+	  <res-ref-name>jdbc/SFPOB_ORACLE_19</res-ref-name>
+	  <res-type>javax.sql.DataSource</res-type>
+	  <res-auth>Container</res-auth>
+	  <res-sharing-scope>Shareable</res-sharing-scope>
+	  <lookup-name>java:global/jdbc/SFPOB_ORACLE_19</lookup-name>
+	</resource-ref>
+
+<!-- CONFIGURACION DE SEGURIDAD BASA EN REALM DE WILDFLY -->
+	 <context-param>
+		<param-name>resteasy.role.based.security</param-name>
+		<param-value>true</param-value>
+    </context-param>
+<!-- CONFIGURACION PARA TENER PUBLICA LA INTERFAZ DE SWAGGER -->
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>openapi</web-resource-name>
+			<url-pattern>/api/v1/openapi-ui</url-pattern>
+		</web-resource-collection>
+		<web-resource-collection>
+			<web-resource-name>openapi*</web-resource-name>
+			<url-pattern>/api/v1/openapi-ui/*</url-pattern>
+		</web-resource-collection>
+		<web-resource-collection>
+			<web-resource-name>monitor</web-resource-name>
+			<url-pattern>/api/v1/monitor</url-pattern>
+		</web-resource-collection>
+	</security-constraint>
+
+<!-- CONFIGURACION PARA PROTEGER UN PATRON URL EN BASE A UN ROL -->
+	<security-constraint>
+		<web-resource-collection>
+		    <web-resource-name>REST</web-resource-name>
+		    <url-pattern>/api/v1/*</url-pattern>
+		    <http-method-omission>OPTIONS</http-method-omission>
+		</web-resource-collection>
+		  <auth-constraint>
+		    <role-name>Internal/everyone</role-name><!-- ROL GENERAL PARA IDENTIFICACION DE EMPLEADOS CON OFFICE.COM -->
+		</auth-constraint> 
+   </security-constraint>  
+    
+     <login-config>
+		<auth-method>BEARER_TOKEN</auth-method>
+		<realm-name>jwt-realm</realm-name>
+	</login-config> 
+</web-app>

@@ -1,0 +1,105 @@
+<es-iam-accordion-container
+  [collapsing]="true"
+  [size]="acodeonSize.Large"
+  [item]="{ id: 'Tabla', isOpen: true }"
+>
+  <es-iam-accordion-item
+    [id]="'Tabla'"
+    title="Ejemplo de tabla"
+    [icon]="icons.Columns"
+  >
+    <ng-template esIamAccordionContent>
+      <es-iam-table
+        [data]="tableDateAll"
+        [selectionMode]="selectionModeMULTIPLE"
+        [isPaginatedExternal]="false"
+        [menuAtEnd]="true"
+        (recordEmitter)="mostrarDetalleSaludo($event)"
+      >
+      </es-iam-table>
+    </ng-template>
+  </es-iam-accordion-item>
+  <es-iam-accordion-item title="Formulario con Hint" [icon]="icons.Person">
+    <ng-template esIamAccordionContent>
+      <div style="padding: 15px; margin-left: 100px; margin-right: 100px">
+        <form [formGroup]="editForm">
+          <div style="display: grid; gap: 2rem">
+            <div style="display: flex; gap: 0.5rem">
+              <div>
+                <es-iam-input-text
+                  [label]="'Año'"
+                  [formControlName]="'anio'"
+                  [required]="true"
+                  maxlength="4"
+                  onkeypress="return (event.charCode >= 48 && event.charCode <= 57)"
+                ></es-iam-input-text>
+                <es-iam-hint
+                  *ngIf="editForm.get('anio')?.errors?.maxlength"
+                  [status]="statusHint"
+                  >Maximo 4 caracteres</es-iam-hint
+                >
+              </div>
+              <div>
+                <es-iam-input-text
+                  [label]="'Mes'"
+                  [formControlName]="'mes'"
+                  [required]="true"
+                  maxlength="2"
+                  onkeypress="return (event.charCode >= 48 && event.charCode <= 57)"
+                ></es-iam-input-text>
+                <es-iam-hint
+                  *ngIf="editForm.get('Mes')?.errors?.maxlength"
+                  [status]="statusHint"
+                  >Maximo 2 caracteres</es-iam-hint
+                >
+              </div>
+              <div>
+                <es-iam-input-text
+                  [label]="'Día'"
+                  [formControlName]="'dia'"
+                  [required]="true"
+                  maxlength="2"
+                  onkeypress="return (event.charCode >= 48 && event.charCode <= 57)"
+                ></es-iam-input-text>
+                <es-iam-hint
+                  *ngIf="editForm.get('dia')?.errors?.maxlength"
+                  [status]="statusHint"
+                  >Maximo 2 caracteres</es-iam-hint
+                >
+              </div>
+            </div>
+          </div>
+          <div>
+            <es-iam-textarea
+              [label]="'Saludo'"
+              [formControlName]="'saludo'"
+              [required]="true"
+            ></es-iam-textarea>
+            <es-iam-hint
+              *ngIf="editForm.get('saludo')?.errors?.maxlength"
+              [status]="statusHint"
+              >Maximo 50 caracteres</es-iam-hint
+            >
+            <es-iam-radio-button [name]="'name'"
+            [value]="'value'"
+            [checked]="false"
+            [required]="false"
+            [disabled]="false"> No hace nada </es-iam-radio-button>
+          </div>
+          <div class="button_style">
+            <es-iam-button
+              [id]="id"
+              [text]="text"
+              [color]="color"
+              [size]="size"
+              [selected]="selected"
+              [disabled]="!editForm.valid"
+              (onClick)="crearSaludo($event)"
+            ></es-iam-button>
+          </div>
+        </form>
+      </div>
+    </ng-template>
+  </es-iam-accordion-item>
+  <router-outlet></router-outlet>
+</es-iam-accordion-container>

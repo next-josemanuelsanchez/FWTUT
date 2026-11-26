@@ -1,0 +1,10 @@
+<jboss-deployment-structure>
+	<deployment>
+		<dependencies>
+			${local.config.module}
+		</dependencies>
+		<exclusions>
+			<module name="org.apache.logging.log4j.api" />
+		</exclusions>
+	</deployment>
+</jboss-deployment-structure>

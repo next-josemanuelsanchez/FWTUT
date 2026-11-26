@@ -1,0 +1,56 @@
+{
+
+	"application": "FWTUT_RSO.war",
+	"recursos": "FWTUT_RSO_recursos.zip",
+	"extension": ["microprofile.metrics-smallrye","microprofile.fault-tolerance-smallrye"],
+	"propiedades": {"jboss.as.reactive.messaging.experimental": "true"},
+	"seguridad_API": true,
+	"rURL": [
+        {
+            "jndiCC": "java:global/url/sc_WSO2",
+            "idCC": "url/sc_WSO2"
+        },
+		{
+            "jndiCC": "java:global/url/SC_CAS_MADRID_ES",
+            "idCC": "url/SC_CAS_MADRID_ES"
+        },
+		{
+            "jndiCC": "java:global/url/ccFWTUT_RSA_ALW",
+            "idCC": "url/ccFWTUT_RSA_ALW"
+        }
+    ],
+	"rDataSource": [
+		{
+		"jndiDS": "java:global/jdbc/CACIU_ORACLE_19",
+		"dataBase": "CACIU",
+		"user": "CACIU_APP"
+		},
+		{
+			"jndiDS": "java:global/jdbc/SFPOB_ORACLE_19",
+			"dataBase": "SFPOB",
+			"user": "SFPOB_APP"
+		},
+		{
+			"jndiDS": "java:global/jdbc/FWTUT_LBCORE/fwtut",
+			"id": "fwtut_POSTGRESQL_14.9"
+		}
+	],
+	"kafka": {
+		"clusterName": "PLKAF_CLKAF01",
+		"topics":
+		[
+			{
+				"nombre": "fwtut-rso-saludos",
+				"productor": true,
+				"canal": "saludos",
+				"autoRegistro": true
+			},
+			{
+				"nombre": "fwtut-rso-saludas",
+				"productor": true,
+				"canal": "saludas",
+				"autoRegistro": true
+			}
+	    ]
+    }
+} 

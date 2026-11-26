@@ -1,0 +1,65 @@
+<es-iam-accordion-container [collapsing]="true"  [size]="acodeonSize.Large" [item]="{id:'Tabla',isOpen: true}" >
+  <es-iam-accordion-item [id]="'Tabla'" title="Ejemplo de tabla" [icon]="icons.Columns" >
+    <ng-template esIamAccordionContent>
+      <es-iam-table
+        [data]="tableDateAll"
+        [selectionMode]="selectionModeMULTIPLE"
+        [isPaginatedExternal]="false"
+        [menuAtEnd]="true"
+      >
+      </es-iam-table>
+    </ng-template>
+  </es-iam-accordion-item>
+  <es-iam-accordion-item title="Formulario con Hint" [icon]="icons.Person">
+    <ng-template esIamAccordionContent>
+      <div style="padding: 15px;margin-left: 100px;margin-right: 100px;">
+        <form [formGroup]="editForm">
+          <div style="display: grid; gap: 2rem">
+              <div style="display: flex; gap: .5rem">
+                  <div>
+                      <es-iam-input-text [label]="'Login'" [formControlName]="'login'" [required]="true"></es-iam-input-text>
+                      <es-iam-hint *ngIf="editForm.get('login')?.errors?.maxlength" [status]="statusHint">Maximo 10 caracteres</es-iam-hint>
+                      <es-iam-hint *ngIf="editForm.get('login')?.errors?.pattern"  [status]="statusHint">No admite caracteres especiales</es-iam-hint>
+                  </div>
+                  <div>
+                      <es-iam-select
+                          [required]="true"
+                          [label]="'Options'"
+                          [labelOptions]="'--seleccione una opcion--'"
+                          [bindKeyLabel]="'option'"
+                          [bindKeyValue]="'id'"
+                          [items]="optionsItems"
+                          [formControlName]="'options'"
+                      ></es-iam-select>
+                      <es-iam-hint *ngIf="editForm.get('options')?.errors?.required" [status]="statusHint">El campo es requerido</es-iam-hint>
+                  </div>
+              </div>
+          </div>
+          <div>
+              <es-iam-input-text [label]="'Email'" [formControlName]="'email'" [required]="true"></es-iam-input-text>
+              <es-iam-hint *ngIf="editForm.get('email')?.errors?.email" [status]="statusHint">El formato no es correcto</es-iam-hint>
+          </div>
+          <div>
+              <es-iam-textarea [label]="'Comentarios'" [formControlName]="'comentario'" [required]="true"></es-iam-textarea>
+              <es-iam-hint *ngIf="editForm.get('comentario')?.errors?.maxlength"  [status]="statusHint">Maximo 50 caracteres</es-iam-hint>
+          </div>
+      </form>
+      </div>
+    </ng-template>
+  </es-iam-accordion-item>
+  <es-iam-accordion-item title="Mensajes recibidos" [icon]="icons.Person">
+    <ng-template esIamAccordionContent>
+      <div>
+        <es-iam-table
+        id="messages"
+        [data]="tableDateSingleMessages"
+        [selectionMode]="selectionModeNONE"
+        [isPaginatedExternal]="false"
+        [customMessageAlert]="customMessageAlert"
+        [customTitleAlert]="customTitleAlert"
+        [menuAtEnd]="true">
+        </es-iam-table>
+      </div>
+    </ng-template>
+  </es-iam-accordion-item>
+</es-iam-accordion-container>

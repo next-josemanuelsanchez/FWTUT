@@ -1,0 +1,14 @@
+<ng-container *ngIf="loggedIn">
+  <div id="iam-wrapper-layout">
+    <es-iam-layout-navigation
+      [viewTitleText]="'Aplicación de pruebas con login en office.com'"
+      (onLogout)="onLogout($event)"
+    ></es-iam-layout-navigation>
+     <es-iam-layout-header>
+      <es-iam-layout-user-avatar-info
+      ></es-iam-layout-user-avatar-info>
+    </es-iam-layout-header>
+    <router-outlet></router-outlet>
+    <es-iam-footer></es-iam-footer>
+  </div>
+</ng-container>

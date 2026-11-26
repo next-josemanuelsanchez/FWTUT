@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>es.iam.fwtut.rsc</groupId>
+	<artifactId>FWTUT_RSC</artifactId>
+	<version>2.1.1</version>
+	<packaging>pom</packaging>
+	<name>FWTUT_RSC</name>
+	<description>FWTUT_RSC</description>
+
+	<properties>
+		<maven.compiler.source>11</maven.compiler.source>
+		<maven.compiler.target>11</maven.compiler.target>
+		<maven.javadoc.skip>true</maven.javadoc.skip>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<javaee-api.version>8.0.1</javaee-api.version>
+		<mockito-core.version>3.10.0</mockito-core.version>
+		<junit.version>4.11</junit.version>
+		<!-- MICROPROFILE -->
+		<microprofile.version>4.0.1</microprofile.version>
+		<config-version>2.0</config-version>
+		<ft-version>3.0</ft-version>
+		<health-version>3.0</health-version>
+		<metrics-version>3.0</metrics-version>
+		<jwt-version>1.2</jwt-version>
+		<openapi-version>2.0</openapi-version>
+		<rest-client-version>2.0</rest-client-version>
+		<opentracing-version>2.0</opentracing-version>
+		<openapi-ui-version>1.1.5</openapi-ui-version>
+		<jacoco.version>0.8.6</jacoco.version>
+		<!-- Versiónes componentes frameworks -->
+
+		<libfwiam.lbintegracion.version>[1.1.1,2.0.0)</libfwiam.lbintegracion.version>
+
+		<libfwtut.lbcore.version>[1.1.2,3.0.0)</libfwtut.lbcore.version>
+		<libfwtut.lbintegracion.version>[1.1.0,3.0.0)</libfwtut.lbintegracion.version>
+		<artifactory.url>https://artif-wbartifactory.madrid.es/artifactory</artifactory.url>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>es.iam.fwtut.lbcore</groupId>
+			<artifactId>LIB_FWTUT_LBCORE</artifactId>
+			<version>${libfwtut.lbcore.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>es.iam.fwtut.lbintegracion</groupId>
+			<artifactId>LIB_FWTUT_LBINTEGRACION</artifactId>
+			<version>${libfwtut.lbintegracion.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.microprofile.health</groupId>
+			<artifactId>microprofile-health-api</artifactId>
+			<version>${health-version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.eclipse.microprofile.config</groupId>
+			<artifactId>microprofile-config-api</artifactId>
+			<version>${config-version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>javax</groupId>
+			<artifactId>javaee-api</artifactId>
+			<version>${javaee-api.version}</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+			<version>${mockito-core.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.microprofile.rest.client</groupId>
+			<artifactId>microprofile-rest-client-api</artifactId>
+			<version>${rest-client-version}</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+	<build>
+		<finalName>${project.artifactId}</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.8.0</version>
+				<configuration>
+					<release>11</release>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>2.4</version>
+				<configuration>
+					<archive>
+						<addMavenDescriptor>false</addMavenDescriptor>
+						<manifest>
+							<addClasspath>false</addClasspath>
+							<addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+							<addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+						</manifest>
+						<manifestEntries>
+							<Implementation-Version>${project.version}</Implementation-Version>
+							<Manifest-Version>1.0</Manifest-Version>
+						</manifestEntries>
+					</archive>
+
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>${jacoco.version}</version>
+				<executions>
+					<execution>
+						<id>agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>default-report</id>
+						<phase>prepare-package</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+
+	</build>
+	<repositories>
+
+		<!-- LIBRERIAS EXTERNAS -->
+		<repository>
+			<id>ext-libs-jee8-global</id>
+			<name>Artifactory Pro-releases</name>
+			<url>${artifactory.url}/ext-libs-jee8-global</url>
+		</repository>
+
+		<!-- LIBRERIAS IAM -->
+		<repository>
+			<id>iam-libs-proy-DESA</id>
+			<name>Artifactory Pro-releases</name>
+			<url>${artifactory.url}/iam-libs-proy-DESA</url>
+		</repository>
+		<repository>
+			<id>iam-libs-proy-PRE</id>
+			<name>Artifactory Pro-releases</name>
+			<url>${artifactory.url}/iam-libs-proy-PRE</url>
+		</repository>
+		<repository>
+			<id>iam-libs-proy-PRO</id>
+			<name>Artifactory Pro-releases</name>
+			<url>${artifactory.url}/iam-libs-proy-PRO</url>
+		</repository>
+	</repositories>
+	<pluginRepositories>
+		<pluginRepository>
+			<id>ext-plugins-global</id>
+			<name>Artifactory Pro-releases</name>
+			<url>${artifactory.url}/ext-plugins-global</url>
+		</pluginRepository>
+	</pluginRepositories>
+
+	<profiles>
+		<profile>
+			<id>local</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<properties>
+				<regesexp.entorno>local</regesexp.entorno>
+				<local.config.module>&lt;module name="com.iam.config.FWTUT_RSC"/&gt; </local.config.module>
+			</properties>
+		</profile>
+		<profile>
+			<id>desa</id>
+			<properties>
+				<regesexp.entorno>desa</regesexp.entorno>
+				<local.config.module />
+			</properties>
+		</profile>
+		<profile>
+			<id>pre</id>
+			<properties>
+				<regesexp.entorno>pre</regesexp.entorno>
+				<local.config.module />
+			</properties>
+		</profile>
+		<profile>
+			<id>pro</id>
+			<properties>
+				<regesexp.entorno>pro</regesexp.entorno>
+				<local.config.module />
+			</properties>
+		</profile>
+	</profiles>
+	<modules>
+		<module>RSC</module>
+		<module>config</module>
+	</modules>
+</project>
