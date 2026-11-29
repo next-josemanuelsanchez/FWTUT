@@ -1,0 +1,201 @@
+schemaVersion: 2.2.2
+
+metadata:
+  name: monorepo-workspace
+  displayName: Monorepo Workspace
+  description: >-
+    Entorno de desarrollo multitecnología para frontend, backend y batch.
+
+components:
+  - name: dev-tools
+    container:
+      image: quay.io/devfile/universal-developer-image:ubi9-latest
+      mountSources: true
+      memoryRequest: 1Gi
+      memoryLimit: 6Gi
+      cpuRequest: 500m
+      cpuLimit: "4"
+      endpoints:
+        - name: frontend-dev
+          targetPort: 3000
+          exposure: public
+          protocol: http
+        - name: angular-dev
+          targetPort: 4200
+          exposure: public
+          protocol: http
+        - name: backend-dev
+          targetPort: 8080
+          exposure: public
+          protocol: http
+        - name: python-dev
+          targetPort: 8000
+          exposure: public
+          protocol: http
+
+commands:
+  - id: install-dependencies
+    exec:
+      component: dev-tools
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: |
+        bash -lc '
+        set +e
+        ROOT="${PROJECT_SOURCE:-$(pwd)}"
+        SOURCE="$ROOT/construccion"
+        FAILED=0
+        FOUND=0
+
+        if [ ! -d "$SOURCE" ]; then
+          echo "No existe $SOURCE. No hay módulos que instalar."
+          exit 0
+        fi
+
+        echo "Buscando proyectos Node.js..."
+        while IFS= read -r -d "" manifest; do
+          DIR="$(dirname "$manifest")"
+          PARENT="$(dirname "$DIR")"
+          HAS_PARENT_PACKAGE=0
+          while [ "$PARENT" != "$SOURCE" ] && [ "$PARENT" != "/" ]; do
+            if [ -f "$PARENT/package.json" ]; then HAS_PARENT_PACKAGE=1; break; fi
+            PARENT="$(dirname "$PARENT")"
+          done
+          if [ "$HAS_PARENT_PACKAGE" -eq 1 ]; then continue; fi
+
+          FOUND=1
+          echo "Instalando dependencias Node.js en $DIR"
+          if [ -f "$DIR/pnpm-lock.yaml" ]; then
+            (cd "$DIR" && corepack pnpm install --frozen-lockfile)
+          elif [ -f "$DIR/yarn.lock" ]; then
+            (cd "$DIR" && yarn install --frozen-lockfile)
+          elif [ -f "$DIR/package-lock.json" ]; then
+            (cd "$DIR" && npm ci)
+          else
+            (cd "$DIR" && npm install)
+          fi
+          [ "$?" -ne 0 ] && FAILED=1
+        done < <(find "$SOURCE" -type d \( -name node_modules -o -name .git -o -name dist -o -name build \) -prune -o -type f -name package.json -print0)
+
+        echo "Buscando proyectos Maven..."
+        while IFS= read -r -d "" manifest; do
+          DIR="$(dirname "$manifest")"
+          PARENT="$(dirname "$DIR")"
+          HAS_PARENT_POM=0
+          while [ "$PARENT" != "$SOURCE" ] && [ "$PARENT" != "/" ]; do
+            if [ -f "$PARENT/pom.xml" ]; then HAS_PARENT_POM=1; break; fi
+            PARENT="$(dirname "$PARENT")"
+          done
+          if [ "$HAS_PARENT_POM" -eq 1 ]; then continue; fi
+
+          FOUND=1
+          echo "Descargando dependencias Maven en $DIR"
+          (cd "$DIR" && mvn -B -DskipTests dependency:go-offline)
+          [ "$?" -ne 0 ] && FAILED=1
+        done < <(find "$SOURCE" -type d \( -name target -o -name .git \) -prune -o -type f -name pom.xml -print0)
+
+        echo "Buscando proyectos Gradle..."
+        while IFS= read -r -d "" wrapper; do
+          DIR="$(dirname "$wrapper")"
+          FOUND=1
+          echo "Resolviendo dependencias Gradle en $DIR"
+          (cd "$DIR" && chmod +x ./gradlew && ./gradlew dependencies)
+          [ "$?" -ne 0 ] && FAILED=1
+        done < <(find "$SOURCE" -type d \( -name .gradle -o -name build -o -name .git \) -prune -o -type f -name gradlew -print0)
+
+        echo "Buscando proyectos Python..."
+        while IFS= read -r -d "" requirements; do
+          DIR="$(dirname "$requirements")"
+          FOUND=1
+          echo "Instalando dependencias Python en $DIR"
+          (cd "$DIR" && python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/pip install -r requirements.txt)
+          [ "$?" -ne 0 ] && FAILED=1
+        done < <(find "$SOURCE" -type d \( -name .venv -o -name .git \) -prune -o -type f -name requirements.txt -print0)
+
+        if [ "$FOUND" -eq 0 ]; then
+          echo "No se han encontrado manifiestos compatibles (package.json, pom.xml, gradlew o requirements.txt)."
+        fi
+
+        if [ "$FAILED" -ne 0 ]; then
+          echo "AVISO: una o varias instalaciones han fallado. El workspace seguirá disponible; revisa los mensajes anteriores."
+        else
+          echo "Instalación de dependencias finalizada."
+        fi
+        exit 0
+        '
+      group:
+        kind: build
+        isDefault: true
+
+  - id: run-frontend
+    exec:
+      component: dev-tools
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: |
+        bash -lc '
+        read -rp "Ruta del módulo frontend [construccion/front]: " MODULE_DIR
+        MODULE_DIR="${MODULE_DIR:-construccion/front}"
+        if [ ! -f "$MODULE_DIR/package.json" ]; then
+          echo "No se encuentra $MODULE_DIR/package.json"
+          exit 1
+        fi
+        cd "$MODULE_DIR"
+        if node -e "process.exit(require(\"./package.json\").scripts?.start ? 0 : 1)"; then
+          npm run start -- --host 0.0.0.0
+        elif node -e "process.exit(require(\"./package.json\").scripts?.dev ? 0 : 1)"; then
+          npm run dev -- --host 0.0.0.0
+        else
+          echo "El package.json no define un script start ni dev."
+          exit 1
+        fi
+        '
+
+  - id: run-backend
+    exec:
+      component: dev-tools
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: |
+        bash -lc '
+        read -rp "Ruta del módulo backend [construccion/back]: " MODULE_DIR
+        MODULE_DIR="${MODULE_DIR:-construccion/back}"
+        if [ ! -d "$MODULE_DIR" ]; then echo "No existe $MODULE_DIR"; exit 1; fi
+        if [ -n "${JAVA_HOME_21:-}" ]; then
+          export JAVA_HOME="$JAVA_HOME_21"
+          export PATH="$JAVA_HOME/bin:$PATH"
+        fi
+        cd "$MODULE_DIR"
+        if [ -f pom.xml ]; then
+          if [ -f ./mvnw ]; then chmod +x ./mvnw && ./mvnw spring-boot:run; else mvn spring-boot:run; fi
+        elif [ -f package.json ]; then
+          if node -e "process.exit(require(\"./package.json\").scripts?.[\"start:dev\"] ? 0 : 1)"; then
+            npm run start:dev
+          elif node -e "process.exit(require(\"./package.json\").scripts?.start ? 0 : 1)"; then
+            npm start
+          else
+            echo "El package.json no define start:dev ni start."
+            exit 1
+          fi
+        else
+          echo "No se ha encontrado pom.xml ni package.json en $MODULE_DIR"
+          exit 1
+        fi
+        '
+
+  - id: run-batch
+    exec:
+      component: dev-tools
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: |
+        bash -lc '
+        read -rp "Ruta del módulo batch [construccion/batch]: " MODULE_DIR
+        MODULE_DIR="${MODULE_DIR:-construccion/batch}"
+        if [ ! -d "$MODULE_DIR" ]; then echo "No existe $MODULE_DIR"; exit 1; fi
+        cd "$MODULE_DIR"
+        echo "Directorio actual: $(pwd)"
+        read -rp "Comando de ejecución del proceso batch: " BATCH_COMMAND
+        if [ -z "$BATCH_COMMAND" ]; then echo "No se ha indicado ningún comando."; exit 1; fi
+        bash -lc "$BATCH_COMMAND"
+        '
+
+events:
+  postStart:
+    - install-dependencies
