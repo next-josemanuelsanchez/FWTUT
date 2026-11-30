@@ -9,7 +9,7 @@ metadata:
 components:
   - name: dev-tools
     container:
-      image: acrtesteclipseche.azurecr.io/devfiles/piloto:latest
+      image: acrtesteclipseche.azurecr.io/devfiles/piloto:arm64
       mountSources: true
       memoryRequest: 1Gi
       memoryLimit: 6Gi
